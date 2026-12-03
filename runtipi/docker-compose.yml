@@ -11,7 +11,7 @@ services:
   # advertised host, so WAM's per-edge link network resolves it; no shared main network.
   wizard-connectors-calendar:
     <<: *security
-    image: ghcr.io/humanitylabs-org/wizard-connectors:sha-90959904f05679246722e16af398be5ee9f37cc1@sha256:2b7a3539c9f0d3e917eb40faaddbdfe84e029e35541d248c04e3c58f0575cc2c
+    image: ghcr.io/humanitylabs-org/wizard-connectors:sha-d593ef9f1aa6552ea37bb95840867ed63a4636ec@sha256:118ee4c888f98bda6a2e645a13f30d236a688dabf38baf407cee4b26f0cb2362
     command: [python, app/ingress.py]
     networks: [ingress-lane, edge]
     x-runtipi:
@@ -19,7 +19,7 @@ services:
       internal_port: 8799
   wizard-connectors:
     <<: *security
-    image: ghcr.io/humanitylabs-org/wizard-connectors:sha-90959904f05679246722e16af398be5ee9f37cc1@sha256:2b7a3539c9f0d3e917eb40faaddbdfe84e029e35541d248c04e3c58f0575cc2c
+    image: ghcr.io/humanitylabs-org/wizard-connectors:sha-d593ef9f1aa6552ea37bb95840867ed63a4636ec@sha256:118ee4c888f98bda6a2e645a13f30d236a688dabf38baf407cee4b26f0cb2362
     environment:
       PORT: "8799"
       DATA_DIR: /data
@@ -42,7 +42,7 @@ services:
     networks: [ingress-lane, google-lane, private-lane, media-lane]
   google-broker:
     <<: *security
-    image: ghcr.io/humanitylabs-org/wizard-connectors:sha-90959904f05679246722e16af398be5ee9f37cc1@sha256:2b7a3539c9f0d3e917eb40faaddbdfe84e029e35541d248c04e3c58f0575cc2c
+    image: ghcr.io/humanitylabs-org/wizard-connectors:sha-d593ef9f1aa6552ea37bb95840867ed63a4636ec@sha256:118ee4c888f98bda6a2e645a13f30d236a688dabf38baf407cee4b26f0cb2362
     command: [python, app/services.py]
     environment:
       SERVICE_ROLE: google
@@ -59,7 +59,7 @@ services:
     networks: [google-lane, google-egress]
   media-worker:
     <<: *security
-    image: ghcr.io/humanitylabs-org/wizard-connectors:sha-90959904f05679246722e16af398be5ee9f37cc1@sha256:2b7a3539c9f0d3e917eb40faaddbdfe84e029e35541d248c04e3c58f0575cc2c
+    image: ghcr.io/humanitylabs-org/wizard-connectors:sha-d593ef9f1aa6552ea37bb95840867ed63a4636ec@sha256:118ee4c888f98bda6a2e645a13f30d236a688dabf38baf407cee4b26f0cb2362
     command: [python, app/services.py]
     environment:
       SERVICE_ROLE: media
@@ -70,7 +70,7 @@ services:
     networks: [media-lane, media-egress]
   private-worker:
     <<: *security
-    image: ghcr.io/humanitylabs-org/wizard-connectors:sha-90959904f05679246722e16af398be5ee9f37cc1@sha256:2b7a3539c9f0d3e917eb40faaddbdfe84e029e35541d248c04e3c58f0575cc2c
+    image: ghcr.io/humanitylabs-org/wizard-connectors:sha-d593ef9f1aa6552ea37bb95840867ed63a4636ec@sha256:118ee4c888f98bda6a2e645a13f30d236a688dabf38baf407cee4b26f0cb2362
     command: [python, app/services.py]
     environment:
       SERVICE_ROLE: private
