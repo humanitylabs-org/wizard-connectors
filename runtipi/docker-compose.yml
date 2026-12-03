@@ -33,6 +33,9 @@ services:
       ISOLATED_PACKAGE: "true"
       WIZARD_TRUSTED_HOSTS: ${WIZARD_TRUSTED_HOSTS:-}
       WIZARD_TRUSTED_ORIGINS: ${WIZARD_TRUSTED_ORIGINS:-}
+      # The box owner's tailnet login (the App Manager fills it on install and update): the owner opens the app from
+      # Wizard without the owner token (wizard-os#1231).
+      WIZARD_OWNER_LOGINS: ${WIZARD_OWNER_LOGINS:-}
       WIZARD_GRANTS_FILE: /wizard/grants.json
     # WAM injects its standard read-only /wizard grants directory into services.
     volumes: ["ui-data:/data"]

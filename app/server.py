@@ -188,7 +188,31 @@ class Handler(BaseHTTPRequestHandler):
             self.send(403, {"error": "cross_site_denied"}); return False
         return True
 
+    def tailnet_owner(self):
+        """The box owner opening this app from Wizard over the tailnet (wizard-os#1231): Tailscale Serve proves who it
+        is with exactly one Tailscale-User-Login, as for the switch endpoint and the other apps. Never an agent (a
+        bearer, X-Wizard-Agent or an app grant), never a box-local or container host, never a cross-site request."""
+        hd = self.headers
+        if hd.get('Authorization') or hd.get('X-Wizard-Agent') is not None or hd.get('X-Wizard-Grant'):
+            return False
+        if (hd.get('Sec-Fetch-Site') or 'same-origin').lower() == 'cross-site':
+            return False
+        host = (hd.get('Host') or '').strip().lower()
+        name = host.split(']')[0] + ']' if host.startswith('[') else host.rsplit(':', 1)[0]
+        if not name or name in _SW_LOCAL or name in LOCAL_HOSTS or '.' not in name or name not in HOSTS:
+            return False
+        origin = hd.get('Origin')
+        if origin and urlsplit(origin).netloc.lower() != host and origin.rstrip('/') not in ORIGINS:
+            return False
+        if self.command not in ('GET', 'HEAD') and not origin:
+            return False  # a write from the page always carries its Origin
+        logins = [x.strip() for x in (hd.get_all('Tailscale-User-Login') or [])]
+        owners = {x.strip().lower() for x in os.environ.get('WIZARD_OWNER_LOGINS', '').split(',') if x.strip()}
+        return len(logins) == 1 and '@' in logins[0] and (not owners or logins[0].lower() in owners)
+
     def human(self):
+        if self.tailnet_owner():
+            return True
         token = self.headers.get("Authorization", "").removeprefix("Bearer ")
         if OWNER and hmac.compare_digest(token, OWNER):
             return True
