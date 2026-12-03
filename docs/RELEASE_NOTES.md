@@ -1,3 +1,7 @@
+# Connected accounts 0.9.2
+
+- **Opens for the owner without a token** (humanitylabs-org/wizard-os#1231). Opened from Wizard by the box owner over the tailnet (for example on a phone), Connected accounts now opens straight to its screen instead of asking for an "Owner access token", so the owner can reach the Google agreements step. It trusts the same Tailscale owner sign-in as its switches and the other apps (the recipe now takes `WIZARD_OWNER_LOGINS`, which the App Manager fills on install and update). Agents, other tailnet users and cross-site pages are still refused; the token form stays for anything else.
+
 # Connected accounts 0.9.1
 
 - **Agent access works under the browser boundary** (humanitylabs-org/wizard-ux#1668). With the box's browser boundary on, the app's page runs sandboxed: it now loads its own scripts and styles (they were refused as cross-site, so the page stayed bare), and Agent access asks the shell to read and set which agents may use each account app (the shell's switch `wizard/boundary-agent-access`, off by default). With that switch off the screen says to choose it in App Manager, under Connections, as before.

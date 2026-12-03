@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Connected accounts synthetic preview",
-    "version": "0.9.1"
+    "version": "0.9.2"
   },
   "paths": {
     "/api/google/setup/intake": {
