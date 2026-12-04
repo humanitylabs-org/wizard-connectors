@@ -1,3 +1,7 @@
+# Connected accounts 0.9.3
+
+- **Short name for the tab bar** (humanitylabs-org/wizard-os#1274). wizard.md now says `short_name: Accounts`, so with the shell's `wizard/app-short-names` switch on, the app pinned in the phone's bottom bar reads "Accounts" in full instead of "Connected acc…". Everywhere else it is still called Connected accounts. No change inside the app.
+
 # Connected accounts 0.9.2
 
 - **Opens for the owner without a token** (humanitylabs-org/wizard-os#1231). Opened from Wizard by the box owner over the tailnet (for example on a phone), Connected accounts now opens straight to its screen instead of asking for an "Owner access token", so the owner can reach the Google agreements step. It trusts the same Tailscale owner sign-in as its switches and the other apps (the recipe now takes `WIZARD_OWNER_LOGINS`, which the App Manager fills on install and update). Agents, other tailnet users and cross-site pages are still refused; the token form stays for anything else.
