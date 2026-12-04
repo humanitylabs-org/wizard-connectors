@@ -3,9 +3,10 @@ wizard: 0.2
 id: connected-accounts
 renamed_from: [wizard-connectors]
 name: Connected accounts
+short_name: Accounts
 type: external
 category: app
-version: 0.9.2
+version: 0.9.3
 summary: Owner-managed Google account broker and simulated private chat summaries.
 license: MIT
 source: https://github.com/humanitylabs-org/wizard-connectors
